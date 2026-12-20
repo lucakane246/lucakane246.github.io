@@ -2247,7 +2247,7 @@ function netMount() {
         ${p.tags && p.tags.length ? `<div class="ttags">${p.tags.map(t => `<span>${esc(tagName(t))}</span>`).join("")}</div>` : ""}
         <span class="tmore">${st.coarse ? "Tap to open the write-up" : "Click to open the write-up"} <span aria-hidden="true">→</span></span></div>`;
     }
-    const text = n.key === "updates" ? netUpdText() : n.text;
+    const text = n.kind === "root" || n.key === "updates" ? "" : n.text;
     const count = n.kind === "hub" ? G.nodes.filter(m => m.hub === n && m.kind === "project").length : 0;
     return `<div class="tbody">${n.kind === "hub" ? `<p class="tsec">Section · ${count} project${count === 1 ? "" : "s"}</p>` : ""}<h3>${esc(n.title || n.label)}</h3>${text ? `<p>${esc(text)}</p>` : ""}
       <span class="tmore">${n.kind === "root" ? (st.coarse ? "Tap to read more about me" : "Click to read more about me") : (st.coarse ? "Tap to open" : "Click to open")} <span aria-hidden="true">→</span></span></div>`;
