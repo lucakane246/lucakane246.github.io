@@ -2091,7 +2091,7 @@ const NET_LINKS = [
 ];
 // Shorter names for the network labels (the preview shows the full title).
 const NET_LABEL = { "grace-fusion": "Solid-state fusion research", "fpga-computer": "FPGA computer + LASTLIGHT OS", "raven-uwb-anchor": "Raven UWB anchor", "nuclear-plant-data": "Nuclear plant data", "gbm-stock-simulator": "GBM stock simulator", "groundstate-platform": "Groundstate platform" };
-const NET_HUES = ["#FFC24B", "#FF6F6F", "#FF9238", "#EC7BC8", "#FFE08A", "#FFB59A"];
+const NET_HUES = ["#FFC24B", "#FF6F6F", "#FF9238", "#D6332B", "#FFE08A", "#FFB59A"];
 const netHash = (str) => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
 const netFirstP = (blocks) => { const b = (blocks || []).find(x => x.t === "p" && strip(x.html).trim()); return b ? strip(b.html).trim() : ""; };
 
@@ -2393,18 +2393,13 @@ function netMount() {
     // hot core light behind the nucleons
     { const rr = 75 * R0.s * (1 + G.root.heat * 0.35); const g = ctx.createRadialGradient(R0.sx, R0.sy, 0, R0.sx, R0.sy, rr); g.addColorStop(0, `rgba(255,205,180,${((0.5 + G.root.heat * 0.3) * intro).toFixed(3)})`); g.addColorStop(0.3, `rgba(255,150,120,${(0.16 * intro).toFixed(3)})`); g.addColorStop(1, "rgba(255,150,120,0)"); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(R0.sx, R0.sy, rr, 0, 6.283); ctx.fill(); }
     ctx.globalCompositeOperation = "source-over";
-    const zmin = -40, zmax = 40;
     items.forEach(it => {
       if (it.q) {
-        // nucleon: lit sphere with a key light from the upper left, a dark terminator and a warm rim
-        const q = it.q, P = q.P, r = 7 * P.s * (0.4 + 0.6 * intro) * (1 + G.root.heat * 0.1);
-        const back = Math.max(0, Math.min(1, (P.z - zmin) / (zmax - zmin)));
-        const [hl, mid, dk] = q.p ? ["#FFE3D2", "#EE5F45", "#3A120C"] : ["#FFF6EA", "#D9BE9C", "#2B2016"];
-        const c = ctx.createRadialGradient(P.sx - r * 0.38, P.sy - r * 0.42, r * 0.05, P.sx, P.sy, r * 1.02);
-        c.addColorStop(0, rgba(hl, intro)); c.addColorStop(0.35, rgba(mid, intro)); c.addColorStop(1, rgba(dk, intro));
-        ctx.fillStyle = c; ctx.beginPath(); ctx.arc(P.sx, P.sy, r, 0, 6.283); ctx.fill();
-        if (back > 0.02) { ctx.fillStyle = `rgba(4,6,12,${(back * 0.55 * intro).toFixed(3)})`; ctx.beginPath(); ctx.arc(P.sx, P.sy, r, 0, 6.283); ctx.fill(); }
-        ctx.strokeStyle = rgba("#FFB79E", 0.25 * intro * (1 - back)); ctx.lineWidth = 0.8; ctx.beginPath(); ctx.arc(P.sx, P.sy, r * 0.96, 0.6, 2.4); ctx.stroke();
+        // nucleon: a clean textbook ball (protons red, neutrons cream) with a dark outline and a small highlight
+        const q = it.q, P = q.P, r = 7.6 * P.s * (0.4 + 0.6 * intro);
+        ctx.fillStyle = rgba(q.p ? "#E8553E" : "#F3E6D3", intro); ctx.beginPath(); ctx.arc(P.sx, P.sy, r, 0, 6.283); ctx.fill();
+        ctx.strokeStyle = rgba("#0A0D13", 0.9 * intro); ctx.lineWidth = 1.4; ctx.stroke();
+        ctx.fillStyle = rgba("#FFFFFF", 0.55 * intro); ctx.beginPath(); ctx.arc(P.sx - r * 0.35, P.sy - r * 0.35, r * 0.28, 0, 6.283); ctx.fill();
         return;
       }
       const n = it.n; if (n.rv <= 0) return;
