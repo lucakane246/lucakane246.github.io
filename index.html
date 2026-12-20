@@ -2107,7 +2107,7 @@ function netHTML() {
     <div class="net-tip" aria-hidden="true"><div class="net-tip-in"></div></div>
     <nav class="net-sr" aria-label="Projects">${items}</nav>
     <a class="net-index-btn" href="#index"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5h9M5 8h9M5 12.5h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="2" cy="3.5" r="1" fill="currentColor"/><circle cx="2" cy="8" r="1" fill="currentColor"/><circle cx="2" cy="12.5" r="1" fill="currentColor"/></svg>Project index</a>
-    <div class="net-title">${hp ? `<p class="eyebrow">${esc(strip(hp.title))}</p>` : ""}
+    <div class="net-title"><p class="eyebrow">Home</p>
       <h1 class="lead-statement" data-scramble="hero">${fi > -1 ? hp.blocks[fi].html : esc(strip(S.site.name))}</h1>
       <div class="net-links">${hp ? `<a href="#${esc(hp.id)}">More about me <span aria-hidden="true">→</span></a>` : ""}${showU ? `<a href="#updates">${esc(strip(U.title || "Updates"))} <span aria-hidden="true">→</span></a>` : ""}</div></div>
   </section>`;
