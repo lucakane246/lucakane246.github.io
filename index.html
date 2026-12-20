@@ -544,6 +544,72 @@ body.editing .blk:hover > .blk-tools, body.editing .blk:focus-within > .blk-tool
 .banner { background: var(--gap-bg); border-bottom: 1px solid var(--gap-line); padding: 10px 0; }
 .banner .wrap { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 @media (max-width: 700px) { .blk-tools { top: -32px; flex-wrap: wrap; max-width: 100%; } .menu { width: calc(100vw - 32px); } }
+
+/* ---------- Constellation: the whole visitor page is a 3D project network ---------- */
+body.net-only { overflow: hidden; }
+.net-chapter { position: relative; height: 100vh; height: 100svh; min-height: 520px; background: #070A12; color: #E8EAF0; overflow: hidden; isolation: isolate; }
+.net-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+.net-canvas.is-hover { cursor: pointer; }
+.net-canvas.is-drag { cursor: grabbing; }
+.net-title { position: absolute; z-index: 1; left: clamp(24px, 5.5vw, 96px); top: 50%; transform: translateY(-50%); width: calc(33.3% - clamp(24px, 5.5vw, 96px)); pointer-events: none; }
+.net-title .eyebrow { color: rgba(232,234,240,.5); margin: 0 0 18px; }
+.net-title .lead-statement { color: #F4F6FA; font-size: calc(clamp(1.7rem, 2.6vw, 2.9rem) * var(--hs)); margin: 0; max-width: none; text-shadow: 0 2px 30px rgba(10,13,19,.95); }
+.net-links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 30px; animation: net-in 1.6s var(--ease) 3.2s both; }
+.net-links a { pointer-events: auto; color: rgba(232,234,240,.78); font-size: .95rem; text-decoration: none; border-bottom: 1px solid rgba(232,234,240,.25); padding-bottom: 2px; transition: color .3s, border-color .3s; }
+.net-links a:hover { color: #fff; border-color: #fff; }
+.net-hint { margin: 22px 0 0; color: rgba(232,234,240,.42); font-size: .82rem; line-height: 1.5; max-width: 24em; animation: net-in 1.6s var(--ease) 3.6s both; }
+.net-coarse { display: none; }
+@media (pointer: coarse) { .net-fine { display: none; } .net-coarse { display: inline; } }
+.net-tip { position: absolute; left: 0; top: 0; z-index: 2; width: 260px; pointer-events: none; will-change: transform; }
+.net-tip.wide { width: 300px; }
+.net-tip-in { background: rgba(13,15,21,.88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.09); border-radius: 12px; overflow: hidden;
+  box-shadow: 0 24px 70px rgba(0,0,0,.55), 0 0 40px color-mix(in srgb, var(--hue, #A3A5FF) 18%, transparent); opacity: 0; transform: translateY(6px) scale(.97); transform-origin: left center; transition: opacity .45s var(--ease), transform .6s var(--ease); }
+.net-tip.show .net-tip-in { opacity: 1; transform: none; }
+@media (pointer: coarse) { .net-tip.show { pointer-events: auto; cursor: pointer; } }
+.net-tip .tthumb { height: 150px; display: flex; align-items: center; justify-content: center; overflow: hidden; border-bottom: 1px solid rgba(255,255,255,.06); }
+.net-tip .tthumb img { width: 100%; height: 100%; object-fit: cover; }
+.net-tip .tthumb.contain img { object-fit: contain; padding: 14px; }
+.net-tip .tbody { padding: 14px 16px 15px; }
+.net-tip h3 { margin: 0 0 6px; font-size: 1.32rem; line-height: 1.1; color: #fff; }
+.net-tip p { margin: 0 0 10px; font-size: .84rem; line-height: 1.5; color: rgba(232,234,240,.68); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.net-tip .ttags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.net-tip .ttags span { font-size: .72rem; color: rgba(232,234,240,.7); border: 1px solid rgba(255,255,255,.12); border-radius: 999px; padding: 1px 9px; }
+.net-tip .tsec { display: block; margin: 0 0 4px; font-size: .74rem; letter-spacing: .02em; color: var(--hue, #6FA8FF); }
+.net-tip .tmore { font-size: .8rem; color: var(--hue, #A3A5FF); }
+.net-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.net-sr:focus-within { position: absolute; left: 20px; top: 20px; width: auto; height: auto; clip: auto; z-index: 3; display: flex; flex-direction: column; gap: 4px; background: #111319; padding: 14px 18px; border-radius: 10px; }
+@keyframes net-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (max-width: 759px) {
+  .net-title { top: 64px; transform: none; left: 24px; width: calc(100% - 48px); }
+  .net-title .eyebrow { margin-bottom: 10px; }
+  .net-title .lead-statement { font-size: calc(clamp(1.45rem, 6.4vw, 2.1rem) * var(--hs)); }
+  .net-links { margin-top: 16px; }
+  .net-hint { display: none; }
+  .net-tip, .net-tip.wide { width: min(280px, calc(100vw - 32px)); } .net-tip .tthumb { height: 120px; }
+}
+/* Write-up sheets match the network: dark, starry, and a quiet fade in place of the slide-up */
+#sheet { --paper: #0A0D13; --card: rgba(17,19,25,.86); --ink: #E8EAF0; --muted: #8E95A3; --line: #252933; --accent: var(--accent-d, #8F8FFF); --accent-soft: rgba(143,143,255,.12);
+  --gap-ink: #E8B65A; --gap-bg: #221B10; --gap-line: #6E5320; --ok: #6FD39C; --ok-bg: #11251A; --blue-ink: #8F8FFF; --blue-bg: #1A1A40; --danger: #FF8A80; color-scheme: dark; color: var(--ink);
+  background: #0A0D13 center / cover no-repeat; transform: none; opacity: 0; box-shadow: none; transition: opacity .5s var(--ease), visibility 0s linear .5s; }
+#sheet.open { transform: none; opacity: 1; transition: opacity .55s var(--ease), visibility 0s; }
+#sheet .sheet-scroll { opacity: 0; transform: translateY(12px); transition: opacity .7s var(--ease) .1s, transform .9s var(--ease) .1s; }
+#sheet.open .sheet-scroll { opacity: 1; transform: none; }
+body.calm #sheet .sheet-scroll { transition: none; transform: none; }
+.net-index-btn { position: absolute; z-index: 2; top: 26px; right: clamp(20px, 4vw, 56px); display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border: 1px solid rgba(232,234,240,.22); border-radius: 999px; color: #E8EAF0; font-size: .95rem; text-decoration: none;
+  background: rgba(10,11,16,.45); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: border-color .3s, background .3s, color .3s; animation: net-in 1.6s var(--ease) 2.6s both; }
+.net-index-btn:hover { border-color: rgba(232,234,240,.6); background: rgba(20,22,30,.65); color: #fff; }
+.net-index-btn svg { width: 15px; height: 15px; }
+.net-index { padding-top: clamp(80px, 10vw, 130px); padding-bottom: 100px; }
+.net-index h1 { font-size: calc(clamp(3rem, 8vw, 6.5rem) * var(--hs)); margin: 0 0 clamp(28px, 4vw, 48px); }
+.net-index-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 18px 48px; padding: 34px 0 26px; border-top: 1px solid var(--line); }
+.net-index-row h2 { font-size: calc(clamp(1.7rem, 3vw, 2.5rem) * var(--hs)); margin: 0; }
+.net-index-row h2 a { text-decoration: none; }
+.net-index-list ul { list-style: none; margin: 0 0 16px; padding: 0; }
+.net-index-sub { color: var(--muted); font-size: .85rem; margin: 0 0 4px; }
+.net-index-list li a { display: flex; align-items: center; gap: 16px; padding: 8px 0; font-size: 1.12rem; text-decoration: none; color: var(--ink); transition: color .25s, transform .4s var(--ease); }
+.net-index-list li a::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--hue); box-shadow: 0 0 10px var(--hue); }
+.net-index-list li a:hover { color: #fff; transform: translateX(4px); }
+@media (max-width: 759px) { .net-index-row { grid-template-columns: 1fr; } .net-index-btn { top: 14px; right: 14px; padding: 8px 14px; font-size: .88rem; } .net-title { top: 72px; } }
 </style>
 </head>
 <body>
@@ -962,7 +1028,7 @@ function updatesHTML() {
   const date = fromFile ? fromFile.date : U.date, items = (fromFile ? fromFile.items : U.items).filter(x => strip(x).trim());
   const listHTML = editing
     ? `<ul class="upd-list" contenteditable="true" data-path="updates.items" data-kind="list">${(U.items.length ? U.items : [""]).map(x => `<li>${x}</li>`).join("")}</ul>`
-    : (items.length ? `<ul class="upd-list">${items.map(x => `<li>${decorateItem(x)}</li>`).join("")}</ul>` : `<p style="color:var(--muted)">No update posted yet.</p>`);
+    : (items.length ? `<ul class="upd-list">${items.map(x => `<li><span>${decorateItem(x)}</span></li>`).join("")}</ul>` : `<p style="color:var(--muted)">No update posted yet.</p>`);
   return `<div class="wrap upd">
     ${ed("updates.title", U.title || "Updates", "h1", "", 'data-ph="Updates"')}
     ${editing ? `<div class="ui upd-tools">
@@ -1237,7 +1303,8 @@ function renderFlow() {
   applyStyle();
   document.body.classList.remove("editing");
   document.title = strip(S.site.name);
-  app.innerHTML = draftBannerHTML() + flowHTML() + editbarHTML();
+  app.innerHTML = draftBannerHTML() + netHTML() + editbarHTML();
+  netMount();
   flowFx = [...app.querySelectorAll(".fx")];
   flowChapters = [...app.querySelectorAll(".flow > section, .flow > #projects > section")];
   if (!introDone && !reduceMotion()) {
@@ -1319,6 +1386,9 @@ window.addEventListener("resize", () => { if (!editing) flowScroll(); });
 /* ---------- project write-up sheet ---------- */
 function sheetEl() { let s = document.getElementById("sheet"); if (!s) { s = document.createElement("div"); s.id = "sheet"; s.setAttribute("role", "dialog"); s.setAttribute("aria-modal", "true"); document.body.appendChild(s); } return s; }
 function showSheet(inner, label, back, backLabel) {
+  if (netOrigin) { back = ""; backLabel = ""; }
+  if (netIdx && label !== "Project index") { back = "index"; backLabel = "Project index"; }
+  netStars();
   const s = sheetEl();
   const wasOpen = s.classList.contains("open") && s.innerHTML;
   s.innerHTML = `<button class="sheet-close" data-act="sheet-close" data-back="${esc(back)}">${backLabel ? `<span aria-hidden="true">←</span> ${esc(backLabel)}` : "Close ✕"}</button><div class="sheet-scroll${wasOpen ? " swap" : ""}">${inner}${footerHTML()}</div>`;
@@ -1341,6 +1411,7 @@ function openHub(h) { showSheet(hubHTML(h, hubs().indexOf(h)), strip(h.title), h
 function openVenture(g) { const hb = hubOf(g); showSheet(ventureHTML(g, groups().indexOf(g)), strip(g.title), hb.id, strip(hb.title)); }
 function closeSheetQuiet() { const s = document.getElementById("sheet"); if (s) { s.classList.remove("open"); s.innerHTML = ""; } document.documentElement.style.overflow = ""; }
 function closeSheet() {
+  netOrigin = false; netIdx = false; if (NET) NET.wake();
   const s = document.getElementById("sheet"); if (!s || !s.classList.contains("open")) return;
   s.classList.remove("open");
   document.documentElement.style.overflow = "";
@@ -1353,6 +1424,12 @@ function applyFlowHash(smooth) {
   const hb = hubs().find(x => x.id === h); if (hb) { suppressScroll = false; openHub(hb); return; }
   const vg = groups().find(x => x.id === h && hubOf(x) && (editing || !x.hidden));
   if (vg) { suppressScroll = false; const sp = soloProject(vg); if (sp) { setHash(sp.id); openSheet(sp, S.projects.indexOf(sp)); } else openVenture(vg); return; }
+  if (app.querySelector(".net-chapter")) {
+    const pgi = S.pages.findIndex(p => p.id === h);
+    if (pgi > -1) { suppressScroll = false; showSheet(pageHTML(S.pages[pgi], pgi), strip(S.pages[pgi].title), "", ""); return; }
+    if (h === "index") { suppressScroll = false; netIdx = true; showSheet(netIndexHTML(), "Project index", "", ""); return; }
+    if (h === "updates" && S.updates) { suppressScroll = false; showSheet(updatesHTML(), strip(S.updates.title || "Updates"), "", ""); return; }
+  }
   closeSheet();
   if (suppressScroll) { suppressScroll = false; return; }
   const hp = homePage();
@@ -1975,6 +2052,441 @@ app.addEventListener("click", (e) => {
   if (href && !href.startsWith("#")) { e.preventDefault(); toast("Links open normally once you press Done."); }
 }, true);
 window.addEventListener("beforeunload", (e) => { if (editing && dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+
+/* ===================================================================
+   Constellation: the opening 3D network of projects (visitor view).
+   Root → company / research / independent / design hubs → (sub-groups) → projects.
+   Node size = importance: NET_WEIGHT below, or a project's own "weight" (1–3) in the data.
+   =================================================================== */
+let netOrigin = false, NET = null, netIdx = false;
+// The project index: each category with its projects, dots in the category's network colour.
+function netIndexHTML() {
+  const li = (p, hue) => `<li><a href="#${esc(p.id)}" style="--hue:${hue}">${esc(strip(p.cardTitle))}</a></li>`;
+  const rows = []; let hi = 0;
+  hubs().forEach(h => {
+    const gs = ventures(h).map(([g]) => g); if (!gs.length) return;
+    const hue = NET_HUES[hi++ % NET_HUES.length];
+    const lists = gs.map(g => { const m = groupMembers(g).map(([p]) => p); return m.length ? `${gs.length > 1 ? `<p class="net-index-sub">${esc(strip(g.title))}</p>` : ""}<ul>${m.map(p => li(p, hue)).join("")}</ul>` : ""; }).join("");
+    rows.push(`<section class="net-index-row"><h2><a href="#${esc(h.id)}">${esc(strip(h.title))}</a></h2><div class="net-index-list">${lists}</div></section>`);
+  });
+  groups().filter(g => !hubOf(g) && groupShown(g)).forEach(g => {
+    const hue = NET_HUES[hi++ % NET_HUES.length];
+    rows.push(`<section class="net-index-row"><h2>${esc(strip(g.title))}</h2><div class="net-index-list"><ul>${groupMembers(g).map(([p]) => li(p, hue)).join("")}</ul></div></section>`);
+  });
+  const loose = groupMembers(null);
+  if (loose.length) rows.push(`<section class="net-index-row"><h2>Other projects</h2><div class="net-index-list"><ul>${loose.map(([p]) => li(p, "#E8EAF0")).join("")}</ul></div></section>`);
+  return `<div class="wrap net-index"><h1>Project index</h1>${rows.join("")}</div>`;
+}
+const NET_WEIGHT = {
+  "raven-uwb-anchor": 3, "fpga-computer": 3, "grace-fusion": 3, "groundstate-platform": 3,
+  "omni-retail": 2, "weshop": 2, "elbow-brace": 2, "icf-ignition-model": 2,
+  "gobble": 1.5, "nuclear-plant-data": 1.5, "gbm-stock-simulator": 1
+};
+// Extra branches between related projects, across categories.
+const NET_LINKS = [
+  ["raven-uwb-anchor", "fpga-computer"], ["groundstate-platform", "grace-fusion"], ["grace-fusion", "icf-ignition-model"],
+  ["icf-ignition-model", "nuclear-plant-data"], ["weshop", "gobble"], ["nuclear-plant-data", "gbm-stock-simulator"],
+  ["raven-uwb-anchor", "weshop"]
+];
+// Shorter names for the network labels (the preview shows the full title).
+const NET_LABEL = { "grace-fusion": "Solid-state fusion research", "fpga-computer": "FPGA computer + LASTLIGHT OS", "raven-uwb-anchor": "Raven UWB anchor", "nuclear-plant-data": "Nuclear plant data", "gbm-stock-simulator": "GBM stock simulator", "groundstate-platform": "Groundstate platform" };
+const NET_HUES = ["#FFC24B", "#FF6F6F", "#FF9238", "#EC7BC8", "#FFE08A", "#FFB59A"];
+const netHash = (str) => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+const netFirstP = (blocks) => { const b = (blocks || []).find(x => x.t === "p" && strip(x.html).trim()); return b ? strip(b.html).trim() : ""; };
+
+const netUpdText = () => { const src = FILE_UPDATES || S.updates || {}; const it = (src.items || []).filter(x => strip(x).trim()); return it.length ? `${prettyDate(src.date)}: ${strip(it[0])}${it.length > 1 ? ` (+${it.length - 1} more)` : ""}` : ""; };
+
+function netHTML() {
+  const hp = homePage() || S.pages[0];
+  const fi = hp ? hp.blocks.findIndex(b => b.t === "p" && strip(b.html).trim()) : -1;
+  const U = S.updates, showU = U && U.nav !== false;
+  const items = S.projects.filter(p => !p.hidden).map(p => `<a href="#${esc(p.id)}">${esc(strip(p.cardTitle))}</a>`).join("");
+  return `<section class="net-chapter" id="network" aria-label="Project network">
+    <canvas class="net-canvas" aria-hidden="true"></canvas>
+    <div class="net-tip" aria-hidden="true"><div class="net-tip-in"></div></div>
+    <nav class="net-sr" aria-label="Projects">${items}</nav>
+    <a class="net-index-btn" href="#index"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5h9M5 8h9M5 12.5h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="2" cy="3.5" r="1" fill="currentColor"/><circle cx="2" cy="8" r="1" fill="currentColor"/><circle cx="2" cy="12.5" r="1" fill="currentColor"/></svg>Project index</a>
+    <div class="net-title">${hp ? `<p class="eyebrow">${esc(strip(hp.title))}</p>` : ""}
+      <h1 class="lead-statement" data-scramble="hero">${fi > -1 ? hp.blocks[fi].html : esc(strip(S.site.name))}</h1>
+      <div class="net-links">${hp ? `<a href="#${esc(hp.id)}">More about me <span aria-hidden="true">→</span></a>` : ""}${showU ? `<a href="#updates">${esc(strip(U.title || "Updates"))} <span aria-hidden="true">→</span></a>` : ""}</div></div>
+  </section>`;
+}
+
+function netRng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+function netGraph() {
+  // Atom: a nucleus (Luca Kane / About), one electron orbital per section, projects as electrons.
+  const nodes = [], byKey = {};
+  const add = (n) => { n.i = nodes.length; n.level = n.parent ? n.parent.level + 1 : 0; n.phase = (netHash(n.key) % 1000) / 1000 * Math.PI * 2; nodes.push(n); byKey[n.key] = n; return n; };
+  const hp = homePage() || S.pages[0];
+  const aboutPs = hp ? hp.blocks.filter(b => b.t === "p" && strip(b.html).trim()) : [];
+  const root = add({ key: "root", kind: "root", label: strip(S.site.name), r: 16, hue: "#FFFFFF",
+    title: hp ? strip(hp.title) : strip(S.site.name), text: aboutPs[1] ? strip(aboutPs[1].html).trim() : "", href: hp ? `#${hp.id}` : "#" });
+  const nuc = [], NN = 24;
+  for (let i = 0; i < NN; i++) {
+    const k = i + 0.5, phi = Math.acos(1 - 2 * k / NN), th = Math.PI * (1 + Math.sqrt(5)) * k, rr = 34 * Math.cbrt(k / NN);
+    nuc.push({ x0: Math.cos(th) * Math.sin(phi) * rr * 1.04, y0: Math.cos(phi) * rr, z0: Math.sin(th) * Math.sin(phi) * rr, p: i % 2 === 0, phase: i * 1.7 });
+  }
+  const sections = [];
+  hubs().forEach(h => { const gs = ventures(h).map(([g]) => g); if (gs.length) sections.push({ key: "hub:" + h.id, title: strip(h.title), text: netFirstP(h.blocks), href: "#" + h.id, projects: gs.flatMap(g => groupMembers(g).map(([p]) => p)) }); });
+  groups().filter(g => !hubOf(g) && groupShown(g)).forEach(g => sections.push({ key: "grp:" + g.id, title: strip(g.title), text: netFirstP(g.blocks), href: "#" + g.id, projects: groupMembers(g).map(([p]) => p) }));
+  const loose = groupMembers(null).map(([p]) => p);
+  if (loose.length) sections.push({ key: "other", title: "Other projects", text: "", href: "#", projects: loose });
+  const orbits = [], N = sections.length;
+  const orbit = (R, inc, node) => (t) => { const x = Math.cos(t) * R, z = Math.sin(t) * R; const y1 = -z * Math.sin(inc), z1 = z * Math.cos(inc); return { x: x * Math.cos(node) - y1 * Math.sin(node), y: x * Math.sin(node) + y1 * Math.cos(node), z: z1 }; };
+  sections.forEach((s, si) => {
+    const hue = NET_HUES[si % NET_HUES.length], pt = orbit(255 + si * 12, 0.62, si / Math.max(1, N) * Math.PI + 0.35);
+    const ob = { pt, hue, key: s.key }; orbits.push(ob);
+    const t0 = si * 0.9;
+    const hn = add({ key: s.key, kind: "hub", parent: root, hue, r: 7, label: s.title, title: s.title, text: s.text, href: s.href, orbit: ob, t0 });
+    hn.hub = hn;
+    s.projects.forEach((p, pi) => {
+      const w = +p.weight || NET_WEIGHT[p.id] || 1.5;
+      add({ key: p.id, kind: "project", p, parent: hn, hub: hn, hue, w, r: 3.2 + w * 1.25, label: p.netLabel || NET_LABEL[p.id] || strip(p.cardTitle), href: "#" + p.id, orbit: ob, t0: t0 + (pi + 1) / (s.projects.length + 1) * Math.PI * 2 });
+    });
+  });
+  if (S.updates && S.updates.nav !== false) {
+    const ob = { pt: orbit(118, 0.5, 2.2), hue: "#FFE6CC", key: "updates", inner: true }; orbits.push(ob);
+    const un = add({ key: "updates", kind: "page", parent: root, hue: "#FFE6CC", r: 3.6, label: strip(S.updates.title || "Updates"), title: strip(S.updates.title || "Updates"), href: "#updates", orbit: ob, t0: 1.3 });
+    un.hub = un;
+  }
+  orbits.forEach(o => { o.pts = []; for (let k = 0; k <= 180; k++) o.pts.push(o.pt(k / 180 * Math.PI * 2)); });
+  // probability cloud: a haze of faint points around each orbital and a dense s-shell around the nucleus
+  const rnd = netRng(7331), gauss = () => (rnd() + rnd() + rnd() - 1.5) * 1.15, cloud = [];
+  orbits.forEach(o => { const n = o.inner ? 160 : 260; for (let i = 0; i < n; i++) { const q = o.pt(rnd() * Math.PI * 2), sp = o.inner ? 10 : 16; cloud.push({ x: q.x + gauss() * sp, y: q.y + gauss() * sp, z: q.z + gauss() * sp, hue: o.hue, a: 0.08 + rnd() * 0.14, r: 0.5 + rnd() * 0.8 }); } });
+  for (let i = 0; i < 520; i++) { const u = rnd() * 2 - 1, th = rnd() * Math.PI * 2, rr = 40 + Math.abs(gauss()) * 55, sn = Math.sqrt(1 - u * u); cloud.push({ x: Math.cos(th) * sn * rr, y: u * rr, z: Math.sin(th) * sn * rr, hue: "#FFC9A0", a: 0.05 + rnd() * 0.12, r: 0.5 + rnd() * 0.7 }); }
+  nodes.forEach(n => { if (n.orbit) { const q = n.orbit.pt(n.t0); n.x = q.x; n.y = q.y; n.z = q.z; } else { n.x = n.y = n.z = 0; } });
+  return { nodes, edges: [], nuc, orbits, root, cloud };
+}
+
+// Backdrop shared by the home screen and every sheet: deep slate, a faint dot grid and a soft glow (no stars).
+let netStarsKey = "";
+const netRGBA = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; };
+function netPaintBackdrop(c, W, H, cx, cy) {
+  // deep navy fading to near-black, soft coloured light pools, a whisper of grid and fine grain
+  const base = c.createRadialGradient(cx, cy, 0, cx, cy, Math.hypot(W, H) * 0.75);
+  base.addColorStop(0, "#111a2e"); base.addColorStop(0.45, "#0a1020"); base.addColorStop(1, "#04060b");
+  c.fillStyle = base; c.fillRect(0, 0, W, H);
+  [[cx - W * 0.18, cy - H * 0.22, NET_HUES[0]], [cx + W * 0.2, cy + H * 0.25, NET_HUES[1]], [cx + W * 0.05, cy - H * 0.35, NET_HUES[2]]].forEach(([x, y, hue]) => {
+    const g = c.createRadialGradient(x, y, 0, x, y, Math.max(W, H) * 0.45); g.addColorStop(0, netRGBA(hue, 0.05)); g.addColorStop(1, netRGBA(hue, 0)); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  });
+  const sp = 34;
+  for (let y = sp / 2; y < H; y += sp) for (let x = sp / 2; x < W; x += sp) {
+    const d = Math.hypot(x - cx, y - cy) / Math.max(W, H), a = 0.07 * Math.max(0, 1 - d * 1.6);
+    if (a > 0.005) { c.fillStyle = `rgba(170,190,235,${a.toFixed(3)})`; c.fillRect(x - 0.55, y - 0.55, 1.1, 1.1); }
+  }
+  const v = c.createRadialGradient(cx, cy, Math.min(W, H) * 0.35, cx, cy, Math.hypot(W, H) * 0.7); v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,0.55)");
+  c.fillStyle = v; c.fillRect(0, 0, W, H);
+  try {
+    const t = document.createElement("canvas"); t.width = t.height = 160; const tc = t.getContext("2d"), im = tc.createImageData(160, 160), rr = netRng(99);
+    for (let i = 0; i < im.data.length; i += 4) { const g = 128 + (rr() - 0.5) * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = g; im.data[i + 3] = 14; }
+    tc.putImageData(im, 0, 0); c.fillStyle = c.createPattern(t, "repeat"); c.fillRect(0, 0, W, H);
+  } catch (err) {}
+}
+function netStars() {
+  const s = sheetEl();
+  const dpr = Math.min(2, window.devicePixelRatio || 1), W = window.innerWidth, H = window.innerHeight;
+  const key = W + "x" + H + "@" + dpr; if (key === netStarsKey) return;
+  const cv = document.createElement("canvas"); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  const c = cv.getContext("2d"); if (!c) return;
+  netStarsKey = key; c.scale(dpr, dpr);
+  netPaintBackdrop(c, W, H, W * 0.72, H * 0.3);
+  try { s.style.backgroundImage = `url(${cv.toDataURL("image/png")})`; } catch (err) {}
+}
+
+function netMount() {
+  if (NET && NET.stop) NET.stop();
+  NET = null;
+  const sec = app.querySelector(".net-chapter"); if (!sec) return;
+  const cv = sec.querySelector(".net-canvas"), tip = sec.querySelector(".net-tip"), tipIn = tip.querySelector(".net-tip-in");
+  const ctx = cv.getContext("2d"); if (!ctx) return;
+  const G = netGraph(); if (G.nodes.length < 2) return;
+  const calm = reduceMotion();
+  const body = (getComputedStyle(document.documentElement).getPropertyValue("--font-body") || "").trim() || "system-ui, sans-serif";
+  const st = { W: 0, H: 0, dpr: 1, rotU: 0, rotY: 0, rotX: -0.12, tiltB: -0.12, tiltT: 0, panT: 0, pan: 0, vel: 0, velX: 0, spin: 1, clock: 0, rock: 0, t0: performance.now(), last: performance.now(),
+    hover: null, pick: null, drag: null, visible: true, raf: 0, stopped: false, coarse: matchMedia("(pointer: coarse)").matches, bg: null, bloom: document.createElement("canvas") };
+  const bctx = st.bloom.getContext("2d");
+  const center = () => st.W >= 760 ? [st.W * 0.655, st.H * 0.5] : [st.W / 2, st.H * 0.64];
+  const resize = () => {
+    const r = sec.getBoundingClientRect(); st.dpr = Math.min(2, window.devicePixelRatio || 1);
+    st.W = r.width; st.H = r.height; cv.width = Math.round(r.width * st.dpr); cv.height = Math.round(r.height * st.dpr);
+    const b = document.createElement("canvas"); b.width = cv.width; b.height = cv.height; const bc = b.getContext("2d");
+    if (bc) { bc.scale(st.dpr, st.dpr); const [cx, cy] = center(); netPaintBackdrop(bc, st.W, st.H, cx, cy); st.bg = b; }
+    st.bloom.width = Math.max(1, Math.round(r.width / 5)); st.bloom.height = Math.max(1, Math.round(r.height / 5));
+  };
+  resize();
+  document.body.classList.add("net-only");
+  const ro = "ResizeObserver" in window ? new ResizeObserver(resize) : null; if (ro) ro.observe(sec); else window.addEventListener("resize", resize);
+  const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach(e => { st.visible = e.isIntersecting; if (st.visible) loop(); }), { threshold: [0, 0.3] }) : null;
+  if (io) io.observe(sec);
+
+  const rgba = (hex, a) => netRGBA(hex, Math.max(0, Math.min(1, a)).toFixed(3));
+  const ease = (x) => x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.pow(1 - x, 3);
+  const reveal = (n, t) => calm ? 1 : ease((t - 0.25 - n.level * 0.55) / 1.4);
+
+  function project(p, out) {
+    const cy = Math.cos(st.rotY), sy = Math.sin(st.rotY), cx = Math.cos(st.rotX), sx = Math.sin(st.rotX);
+    const x1 = p.x * cy - p.z * sy, z1 = p.x * sy + p.z * cy;
+    const y2 = p.y * cx - z1 * sx, z2 = p.y * sx + z1 * cx;
+    const F = 950, s = F / (F + z2);
+    const wide = st.W >= 760;
+    const zoom = wide ? Math.min(st.W * 0.64 / 720, st.H / 680) : Math.min(st.W / 700, st.H * 0.6 / 600);
+    const [cx0, cy0] = center();
+    out = out || {};
+    out.sx = cx0 + (x1 + st.pan) * s * zoom; out.sy = cy0 + y2 * s * zoom; out.s = s * zoom; out.z = z2;
+    out.depth = Math.max(0.3, Math.min(1, 0.65 - z2 / 700));
+    return out;
+  }
+
+  function nodeHTML(n) {
+    if (n.kind === "project") {
+      const p = n.p, img = media(p.cardImage);
+      return `<div class="tthumb${p.cardFit === "contain" ? " contain" : ""}" style="background:${esc(p.cardBg || "#111319")}">${img ? `<img src="${esc(img)}" alt="">` : ""}</div>
+        <div class="tbody"><p class="tsec">${esc(n.hub.title)}</p><h3>${esc(strip(p.cardTitle))}</h3>${p.cardText ? `<p>${esc(strip(p.cardText))}</p>` : ""}
+        ${p.tags && p.tags.length ? `<div class="ttags">${p.tags.map(t => `<span>${esc(tagName(t))}</span>`).join("")}</div>` : ""}
+        <span class="tmore">${st.coarse ? "Tap to open the write-up" : "Click to open the write-up"} <span aria-hidden="true">→</span></span></div>`;
+    }
+    const text = n.key === "updates" ? netUpdText() : n.text;
+    const count = n.kind === "hub" ? G.nodes.filter(m => m.hub === n && m.kind === "project").length : 0;
+    return `<div class="tbody">${n.kind === "hub" ? `<p class="tsec">Section · ${count} project${count === 1 ? "" : "s"}</p>` : ""}<h3>${esc(n.title || n.label)}</h3>${text ? `<p>${esc(text)}</p>` : ""}
+      <span class="tmore">${n.kind === "root" ? (st.coarse ? "Tap to read more about me" : "Click to read more about me") : (st.coarse ? "Tap to open" : "Click to open")} <span aria-hidden="true">→</span></span></div>`;
+  }
+  let tipFor = null;
+  function showTip(n) {
+    if (tipFor === n) return;
+    tipFor = n;
+    if (!n) { tip.classList.remove("show"); tip.setAttribute("aria-hidden", "true"); return; }
+    tipIn.innerHTML = nodeHTML(n);
+    tip.style.setProperty("--hue", n.hue);
+    tip.classList.toggle("wide", n.kind === "project");
+    tip.setAttribute("aria-hidden", "false");
+    tip.classList.remove("show"); void tip.offsetWidth; tip.classList.add("show");
+  }
+  function placeTip(n) {
+    const tw = tip.offsetWidth || 280, th = tip.offsetHeight || 200, pad = 16;
+    const rr = (n.kind === "root" ? 40 : n.r * 2) * n.P.s + 16;
+    let x = n.P.sx - 24, y = n.P.sy + rr;
+    if (y + th > st.H - 30) y = n.P.sy - rr - th;
+    if (st.W < 560) { x = (st.W - tw) / 2; y = n.P.sy > st.H / 2 ? n.P.sy - th - rr : n.P.sy + rr; }
+    x = Math.max(pad, Math.min(st.W - tw - pad, x)); y = Math.max(pad + 10, Math.min(st.H - th - 30, y));
+    tip.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
+  }
+  function open(n) {
+    if (!n) return;
+    netOrigin = true;
+    if (location.hash === n.href) applyFlowHash(true); else location.hash = n.href.slice(1);
+  }
+  function pickAt(x, y) {
+    let best = null, bd = Infinity;
+    const t = (performance.now() - st.t0) / 1000;
+    G.nodes.forEach(n => {
+      if (!n.P || reveal(n, t) < 0.5) return;
+      const base = n.kind === "root" ? 36 : n.kind === "hub" ? 12 : n.r * 2.2;
+      const d = Math.hypot(n.P.sx - x, n.P.sy - y), lim = Math.max(base * n.P.s, st.coarse ? 22 : 13);
+      const score = d - (n.kind === "root" ? 30 : 0) - n.P.z * 0.002;
+      if (d < lim && score < bd) { bd = score; best = n; }
+    });
+    return best;
+  }
+  const local = (e) => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  cv.addEventListener("pointermove", (e) => {
+    const [x, y] = local(e);
+    if (st.drag) {
+      const dx = x - st.drag.x, dy = y - st.drag.y; st.drag.moved += Math.abs(dx) + Math.abs(dy); st.drag.x = x; st.drag.y = y;
+      st.rotU += dx * 0.0055; st.vel = dx * 0.0014;
+      st.tiltB = Math.max(-1.3, Math.min(1.3, st.tiltB + dy * 0.0055)); st.velX = dy * 0.0014; return;
+    }
+    if (e.pointerType === "mouse") {
+      st.tiltT = (y / st.H - 0.5) * 0.12; st.panT = (x / st.W - 0.5) * -20;
+      st.hover = pickAt(x, y);
+      cv.classList.toggle("is-hover", !!st.hover);
+    }
+  });
+  cv.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { st.hover = null; cv.classList.remove("is-hover"); } });
+  cv.addEventListener("pointerdown", (e) => { const [x, y] = local(e); st.drag = { x, y, moved: 0, type: e.pointerType }; st.vel = 0; st.velX = 0; cv.classList.add("is-drag"); try { cv.setPointerCapture(e.pointerId); } catch (err) {} });
+  const end = (e, cancel) => {
+    const d = st.drag; st.drag = null; cv.classList.remove("is-drag");
+    if (!d || cancel || d.moved > 6) return;
+    const [x, y] = local(e); const n = pickAt(x, y);
+    if (d.type === "mouse") { if (n) open(n); return; }
+    if (n && st.pick === n) open(n); else st.pick = n || null;
+  };
+  cv.addEventListener("pointerup", (e) => end(e, false));
+  cv.addEventListener("pointercancel", (e) => end(e, true));
+  tip.addEventListener("click", () => { const n = st.pick || st.hover; if (n) open(n); });
+
+  const SPEED = 0.1;
+  function frame(now) {
+    st.raf = 0;
+    if (st.stopped) return;
+    if (!cv.isConnected) { stop(); return; }
+    if (!st.visible || document.hidden || document.querySelector("#sheet.open")) { st.last = now; return; }
+    const dt = Math.min(0.05, (now - st.last) / 1000); st.last = now;
+    const t = (now - st.t0) / 1000;
+    const focus = st.hover || st.pick;
+    st.spin += ((focus || st.drag ? 0 : 1) - st.spin) * Math.min(1, dt * 2);
+    if (!calm) { st.clock += dt * st.spin; st.rock += dt * st.spin; }
+    if (!st.drag) { st.rotU += st.vel; st.vel *= Math.pow(0.002, dt); st.tiltB = Math.max(-1.3, Math.min(1.3, st.tiltB + st.velX)); st.velX *= Math.pow(0.002, dt); }
+    st.rotY = st.rotU + (calm ? 0 : Math.sin(st.rock * 0.12) * 0.32);
+    st.rotX += (st.tiltB + st.tiltT - st.rotX) * Math.min(1, dt * (st.drag ? 14 : 1.5)); st.pan += (st.panT - st.pan) * Math.min(1, dt * 1.5);
+
+    // electron positions along their orbitals
+    G.nodes.forEach(n => { if (!n.orbit) return; const q = n.orbit.pt(n.t0 + st.clock * SPEED * (n.orbit.inner ? 1.6 : 1)); n.x = q.x; n.y = q.y; n.z = q.z; });
+
+    const W = st.W, H = st.H, d = st.dpr;
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = "source-over"; ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    const intro = calm ? 1 : ease((t - 0.1) / 2.2);
+    G.nodes.forEach(n => { n.P = project(n, n.P); n.rv = reveal(n, t); });
+    const fhub = focus ? focus.hub || null : null;
+    const lit = (n) => !focus || n === focus || (fhub && n.hub === fhub) || focus.kind === "root";
+
+    // everything glowing is drawn on a transparent layer first (the canvas itself), the backdrop goes underneath later
+    const R0 = G.root.P;
+    ctx.globalCompositeOperation = "lighter";
+    // soft s-orbital glow around the nucleus
+    { const rr = 170 * R0.s; const g = ctx.createRadialGradient(R0.sx, R0.sy, 0, R0.sx, R0.sy, rr); g.addColorStop(0, `rgba(255,180,130,${(0.2 * intro).toFixed(3)})`); g.addColorStop(0.35, `rgba(255,130,90,${(0.07 * intro).toFixed(3)})`); g.addColorStop(1, "rgba(255,130,90,0)"); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(R0.sx, R0.sy, rr, 0, 6.283); ctx.fill(); }
+    // probability cloud
+    G.cloud.forEach(q => {
+      const P = project(q, q.P); q.P = P;
+      const onHub = !focus || focus.kind === "root" || (fhub && fhub.orbit && fhub.orbit.hue === q.hue);
+      ctx.fillStyle = rgba(q.hue, q.a * intro * P.depth * (onHub ? 1 : 0.35));
+      const r = Math.max(0.5, q.r * P.s); ctx.fillRect(P.sx - r / 2, P.sy - r / 2, r, r);
+    });
+    // orbitals: depth-shaded, with a faint wide glow under a fine line
+    G.orbits.forEach(o => {
+      const on = fhub && fhub.orbit === o, dim = focus && !on && focus.kind !== "root";
+      const grow = calm ? 1 : ease((t - 0.5) / 1.8);
+      const n = Math.max(2, Math.round(o.pts.length * grow));
+      const pp = []; for (let k = 0; k < n; k++) pp.push(project(o.pts[k]));
+      const base = (on ? 0.85 : o.inner ? 0.22 : 0.42) * (dim ? 0.3 : 1);
+      for (let pass = 0; pass < 2; pass++) {
+        ctx.lineWidth = pass ? (on ? 1.5 : 1.05) : (on ? 6 : 4);
+        for (let k = 1; k < n; k++) {
+          const a = pp[k - 1], b = pp[k], dep = (a.depth + b.depth) / 2;
+          ctx.strokeStyle = rgba(o.hue, base * (pass ? 1 : 0.1) * (0.25 + 0.75 * dep * dep));
+          ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
+        }
+      }
+    });
+    // trails
+    if (!calm) G.nodes.forEach(n => {
+      if (!n.orbit || n.kind === "hub" || n.rv <= 0) return;
+      const a0 = (lit(n) ? 0.45 : 0.12) * n.rv;
+      for (let k = 1; k <= 16; k++) {
+        const q = project(n.orbit.pt(n.t0 + (st.clock - k * 0.09) * SPEED * (n.orbit.inner ? 1.6 : 1))), al = Math.pow(1 - k / 17, 1.6) * a0 * q.depth;
+        ctx.fillStyle = rgba(n.hue, al); ctx.beginPath(); ctx.arc(q.sx, q.sy, Math.max(0.6, n.r * q.s * (1 - k / 20) * 0.6), 0, 6.283); ctx.fill();
+      }
+    });
+
+    // nucleus and electrons, back to front
+    const items = G.nodes.filter(n => n.kind !== "root").map(n => ({ n, z: n.P.z }));
+    G.nuc.forEach(q => {
+      const j = calm ? 0 : 0.9;
+      q.x = q.x0 + Math.sin(t * 3.1 + q.phase) * j; q.y = q.y0 + Math.sin(t * 2.7 + q.phase * 2) * j; q.z = q.z0 + Math.sin(t * 2.9 + q.phase * 3) * j;
+      q.P = project(q, q.P); items.push({ q, z: q.P.z });
+    });
+    items.sort((a, b) => b.z - a.z);
+    const rootHot = focus && focus.kind === "root";
+    G.root.heat = (G.root.heat || 0) + ((rootHot ? 1 : 0) - (G.root.heat || 0)) * Math.min(1, dt * 7);
+    // hot core light behind the nucleons
+    { const rr = 75 * R0.s * (1 + G.root.heat * 0.35); const g = ctx.createRadialGradient(R0.sx, R0.sy, 0, R0.sx, R0.sy, rr); g.addColorStop(0, `rgba(255,205,180,${((0.5 + G.root.heat * 0.3) * intro).toFixed(3)})`); g.addColorStop(0.3, `rgba(255,150,120,${(0.16 * intro).toFixed(3)})`); g.addColorStop(1, "rgba(255,150,120,0)"); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(R0.sx, R0.sy, rr, 0, 6.283); ctx.fill(); }
+    ctx.globalCompositeOperation = "source-over";
+    const zmin = -40, zmax = 40;
+    items.forEach(it => {
+      if (it.q) {
+        // nucleon: lit sphere with a key light from the upper left, a dark terminator and a warm rim
+        const q = it.q, P = q.P, r = 7 * P.s * (0.4 + 0.6 * intro) * (1 + G.root.heat * 0.1);
+        const back = Math.max(0, Math.min(1, (P.z - zmin) / (zmax - zmin)));
+        const [hl, mid, dk] = q.p ? ["#FFE3D2", "#EE5F45", "#3A120C"] : ["#FFF6EA", "#D9BE9C", "#2B2016"];
+        const c = ctx.createRadialGradient(P.sx - r * 0.38, P.sy - r * 0.42, r * 0.05, P.sx, P.sy, r * 1.02);
+        c.addColorStop(0, rgba(hl, intro)); c.addColorStop(0.35, rgba(mid, intro)); c.addColorStop(1, rgba(dk, intro));
+        ctx.fillStyle = c; ctx.beginPath(); ctx.arc(P.sx, P.sy, r, 0, 6.283); ctx.fill();
+        if (back > 0.02) { ctx.fillStyle = `rgba(4,6,12,${(back * 0.55 * intro).toFixed(3)})`; ctx.beginPath(); ctx.arc(P.sx, P.sy, r, 0, 6.283); ctx.fill(); }
+        ctx.strokeStyle = rgba("#FFB79E", 0.25 * intro * (1 - back)); ctx.lineWidth = 0.8; ctx.beginPath(); ctx.arc(P.sx, P.sy, r * 0.96, 0.6, 2.4); ctx.stroke();
+        return;
+      }
+      const n = it.n; if (n.rv <= 0) return;
+      const P = n.P, hot = n === focus, dim = !lit(n);
+      n.heat = (n.heat || 0) + ((hot ? 1 : 0) - (n.heat || 0)) * Math.min(1, dt * 7);
+      const al = n.rv * (dim ? 0.3 : 1) * (0.5 + 0.5 * P.depth);
+      if (n.kind === "hub") {
+        const R = 8.5 * P.s * (1 + n.heat * 0.3);
+        ctx.globalCompositeOperation = "lighter";
+        const g = ctx.createRadialGradient(P.sx, P.sy, 0, P.sx, P.sy, R * 3.6); g.addColorStop(0, rgba(n.hue, (0.35 + n.heat * 0.3) * al)); g.addColorStop(1, rgba(n.hue, 0)); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(P.sx, P.sy, R * 3.6, 0, 6.283); ctx.fill();
+        ctx.globalCompositeOperation = "source-over";
+        if (!calm) { const ph = ((t * 0.35 + n.phase) % 1); ctx.strokeStyle = rgba(n.hue, (1 - ph) * 0.55 * al); ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(P.sx, P.sy, R * (1 + ph * 1.7), 0, 6.283); ctx.stroke(); }
+        ctx.fillStyle = rgba("#070A12", 0.9 * al); ctx.beginPath(); ctx.arc(P.sx, P.sy, R, 0, 6.283); ctx.fill();
+        ctx.strokeStyle = rgba(n.hue, al); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(P.sx, P.sy, R, 0, 6.283); ctx.stroke();
+        const c = ctx.createRadialGradient(P.sx - R * 0.12, P.sy - R * 0.12, 0, P.sx, P.sy, R * 0.42); c.addColorStop(0, rgba("#FFFFFF", al)); c.addColorStop(1, rgba(n.hue, al));
+        ctx.fillStyle = c; ctx.beginPath(); ctx.arc(P.sx, P.sy, R * 0.42, 0, 6.283); ctx.fill();
+        return;
+      }
+      const breathe = calm ? 1 : 1 + 0.06 * Math.sin(t * 0.9 + n.phase);
+      const r = n.r * P.s * breathe * (0.4 + 0.6 * n.rv) * (1 + n.heat * 0.55);
+      ctx.globalCompositeOperation = "lighter";
+      const gr = r * (6 + n.heat * 4);
+      const g = ctx.createRadialGradient(P.sx, P.sy, 0, P.sx, P.sy, gr);
+      g.addColorStop(0, rgba(n.hue, (0.55 + n.heat * 0.4) * al)); g.addColorStop(0.18, rgba(n.hue, (0.2 + n.heat * 0.2) * al)); g.addColorStop(1, rgba(n.hue, 0));
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(P.sx, P.sy, gr, 0, 6.283); ctx.fill();
+      const c = ctx.createRadialGradient(P.sx, P.sy, 0, P.sx, P.sy, r);
+      c.addColorStop(0, rgba("#FFFFFF", al)); c.addColorStop(0.28, rgba(n.hue, al)); c.addColorStop(1, rgba(n.hue, al * 0.85));
+      ctx.fillStyle = c; ctx.beginPath(); ctx.arc(P.sx, P.sy, r, 0, 6.283); ctx.fill();
+      ctx.globalCompositeOperation = "source-over";
+    });
+
+    // bloom: a blurred, downsampled copy of the bright layer added back on top, then the backdrop slid underneath
+    if (bctx) {
+      bctx.globalCompositeOperation = "copy"; bctx.drawImage(cv, 0, 0, st.bloom.width, st.bloom.height);
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = 0.42; ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(st.bloom, 0, 0, cv.width, cv.height); ctx.globalAlpha = 1;
+    }
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = "destination-over";
+    if (st.bg) ctx.drawImage(st.bg, 0, 0); else { ctx.fillStyle = "#0A0D13"; ctx.fillRect(0, 0, cv.width, cv.height); }
+    ctx.globalCompositeOperation = "source-over"; ctx.setTransform(d, 0, 0, d, 0, 0);
+
+    // labels: sections always; anything else only while it is hovered
+    ctx.textBaseline = "middle";
+    let hotBox = null; const boxes = [];
+    const order = G.nodes.filter(n => n === focus).concat(G.nodes.filter(n => n !== focus && n.kind === "hub"));
+    order.forEach(n => {
+      const hot = n === focus;
+      if (!(n.kind === "hub" || hot) || n.rv < 0.3) return;
+      const P = n.P, dim = !lit(n);
+      let al = hot ? 1 : 0.95 * ease((n.rv - 0.3) / 0.7) * (dim ? 0.4 : 1) * (0.55 + 0.45 * P.depth);
+      const isHub = n.kind === "hub";
+      const size = (isHub ? 14.5 : 13.5) * (st.W < 560 ? 0.88 : 1);
+      ctx.font = `${isHub || hot ? 600 : 500} ${size}px ${body}`;
+      let lab = n.label; if (lab.length > 34) lab = lab.slice(0, 32).trim() + "…";
+      const tw = ctx.measureText(lab).width;
+      const off = n.kind === "root" ? 0 : (isHub ? 8.5 * P.s * 1.3 : n.r * P.s * 1.6) + 10;
+      let bx = n.kind === "root" ? P.sx - tw / 2 : P.sx + off; const by = n.kind === "root" ? P.sy + 48 * P.s : P.sy;
+      const hit = (x) => { const b = [x - 10, by - size, x + tw + 10, by + size]; return b[2] > st.W - 6 || boxes.some(q => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]); };
+      if (n.kind !== "root" && hit(bx) && !hit(P.sx - off - tw)) bx = P.sx - off - tw;
+      bx = Math.max(12, Math.min(st.W - tw - 14, bx));
+      const box = [bx - 10, by - size, bx + tw + 10, by + size]; boxes.push(box);
+      if (hot) hotBox = box; else if (hotBox && box[0] < hotBox[2] && box[2] > hotBox[0] && box[1] < hotBox[3] && box[3] > hotBox[1]) return;
+      if (hot && !isHub) { ctx.fillStyle = `rgba(10,13,19,0.7)`; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(bx - 8, by - size * 0.85, tw + 16, size * 1.7, size * 0.85); else ctx.rect(bx - 8, by - size * 0.85, tw + 16, size * 1.7); ctx.fill(); }
+      if (isHub) { ctx.fillStyle = `rgba(10,13,19,${(0.6 * al).toFixed(3)})`; const pdx = 8, pdy = size * 0.85; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(bx - pdx, by - pdy, tw + pdx * 2, pdy * 2, pdy); else ctx.rect(bx - pdx, by - pdy, tw + pdx * 2, pdy * 2); ctx.fill(); ctx.strokeStyle = rgba(n.hue, 0.45 * al); ctx.lineWidth = 1; ctx.stroke(); }
+      ctx.fillStyle = `rgba(241,243,247,${al.toFixed(3)})`; ctx.textAlign = "left"; ctx.fillText(lab, bx, by);
+    });
+
+    if (focus && (focus.rv == null || focus.rv > 0.5)) { showTip(focus); placeTip(focus); } else showTip(null);
+    loop();
+  }
+  function loop() { if (!st.raf && !st.stopped) st.raf = requestAnimationFrame(frame); }
+  function stop() {
+    st.stopped = true; if (st.raf) cancelAnimationFrame(st.raf);
+    if (ro) ro.disconnect(); else window.removeEventListener("resize", resize);
+    if (io) io.disconnect(); document.body.classList.remove("net-top", "net-only");
+    document.removeEventListener("visibilitychange", vis);
+  }
+  const vis = () => { if (!document.hidden) { st.last = performance.now(); loop(); } };
+  document.addEventListener("visibilitychange", vis);
+  NET = { stop, wake: () => { st.last = performance.now(); loop(); }, st, G };
+  loop();
+}
 
 /* ---------- start ---------- */
 window.addEventListener("hashchange", () => {
